@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: ordersystem-mongodb
+
+  # MongoDB - Banco de dados NoSQL orientado a documentos
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: ordersystem_db
+      username: admin
+      password: admin123
+      authentication-database: admin
+      auto-index-creation: true

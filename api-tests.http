@@ -1,0 +1,528 @@
+### ===========================================
+### ORDER SYSTEM - MONGODB API TESTS
+### Demonstração de Flexibilidade de Schema
+### ===========================================
+
+### Variáveis
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### ===========================================
+### 1. CRIAR PRODUTOS - Diferentes Categorias
+### ===========================================
+
+### 1.1 Criar Notebook - Eletrônicos
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Notebook Lenovo IdeaPad",
+  "category": "Eletrônicos",
+  "price": 3500.00,
+  "stock": 15,
+  "description": "Notebook para uso profissional",
+  "specs": {
+    "ram": "16GB",
+    "processor": "Intel i7 11th Gen",
+    "storage": "512GB SSD",
+    "screenSize": "15.6 polegadas",
+    "os": "Windows 11",
+    "graphics": "Intel Iris Xe"
+  }
+}
+
+### 1.2 Criar MacBook - Eletrônicos (atributos diferentes)
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "MacBook Pro M3",
+  "category": "Eletrônicos",
+  "price": 12999.00,
+  "stock": 5,
+  "description": "MacBook Pro com chip M3",
+  "specs": {
+    "ram": "32GB",
+    "processor": "Apple M3 Pro",
+    "storage": "1TB SSD",
+    "screenSize": "16 polegadas",
+    "display": "Liquid Retina XDR",
+    "batteryLife": "22 horas"
+  }
+}
+
+### 1.3 Criar Smartphone - Eletrônicos
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "iPhone 15 Pro",
+  "category": "Eletrônicos",
+  "price": 7999.00,
+  "stock": 20,
+  "description": "iPhone 15 Pro com chip A17 Pro",
+  "specs": {
+    "processor": "Apple A17 Pro",
+    "storage": "256GB",
+    "screenSize": "6.1 polegadas",
+    "camera": "48MP + 12MP + 12MP",
+    "color": "Titânio Natural",
+    "5g": true
+  }
+}
+
+### 1.4 Criar Tênis Nike - Moda
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Tênis Nike Air Zoom Pegasus",
+  "category": "Moda",
+  "price": 599.90,
+  "stock": 30,
+  "description": "Tênis esportivo para corrida",
+  "specs": {
+    "color": "Preto",
+    "size": 42,
+    "gender": "Masculino",
+    "material": "Mesh e borracha",
+    "weight": "285g",
+    "type": "Corrida"
+  }
+}
+
+### 1.5 Criar Tênis Adidas - Moda (atributos diferentes)
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Tênis Adidas Ultraboost",
+  "category": "Moda",
+  "price": 799.90,
+  "stock": 25,
+  "description": "Tênis premium para corrida",
+  "specs": {
+    "color": "Branco",
+    "size": 42,
+    "gender": "Masculino",
+    "material": "Primeknit",
+    "cushioning": "Boost",
+    "collection": "2024"
+  }
+}
+
+### 1.6 Criar Camiseta - Moda
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Camiseta Nike Dri-FIT",
+  "category": "Moda",
+  "price": 149.90,
+  "stock": 100,
+  "description": "Camiseta esportiva com tecnologia Dri-FIT",
+  "specs": {
+    "color": "Azul",
+    "size": "M",
+    "gender": "Masculino",
+    "material": "100% Poliéster",
+    "technology": "Dri-FIT"
+  }
+}
+
+### 1.7 Criar Livro Clean Code - Livros
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Clean Code",
+  "category": "Livros",
+  "price": 89.90,
+  "stock": 50,
+  "description": "Guia de boas práticas de programação",
+  "specs": {
+    "author": "Robert C. Martin",
+    "isbn": "978-0132350884",
+    "pages": 464,
+    "publisher": "Prentice Hall",
+    "language": "Inglês",
+    "year": 2008
+  }
+}
+
+### 1.8 Criar Livro Design Patterns - Livros (atributos diferentes)
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Design Patterns",
+  "category": "Livros",
+  "price": 129.90,
+  "stock": 20,
+  "description": "Padrões de projeto orientado a objetos",
+  "specs": {
+    "author": "Gang of Four",
+    "isbn": "978-0201633610",
+    "pages": 395,
+    "publisher": "Addison-Wesley",
+    "language": "Inglês",
+    "year": 1994,
+    "edition": "1st"
+  }
+}
+
+### 1.9 Criar Mouse Gamer - Eletrônicos
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Mouse Logitech G502",
+  "category": "Eletrônicos",
+  "price": 299.90,
+  "stock": 40,
+  "description": "Mouse gamer de alta performance",
+  "specs": {
+    "dpi": "25600",
+    "buttons": 11,
+    "rgb": true,
+    "weight": "121g",
+    "cable": "Braided",
+    "sensor": "HERO 25K"
+  }
+}
+
+### 1.10 Criar Cadeira Gamer - Móveis
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Cadeira Gamer DXRacer",
+  "category": "Móveis",
+  "price": 1599.00,
+  "stock": 10,
+  "description": "Cadeira gamer ergonômica",
+  "specs": {
+    "color": "Preto e Vermelho",
+    "material": "Couro sintético",
+    "maxWeight": "150kg",
+    "recline": "135 graus",
+    "armrests": "4D ajustável"
+  }
+}
+
+### ===========================================
+### 2. BUSCAR TODOS OS PRODUTOS
+### ===========================================
+
+### 2.1 Listar todos os produtos
+GET {{baseUrl}}/api/products
+
+### ===========================================
+### 3. BUSCAR POR CATEGORIA
+### ===========================================
+
+### 3.1 Buscar produtos de Eletrônicos
+GET {{baseUrl}}/api/products/category/Eletrônicos
+
+### 3.2 Buscar produtos de Moda
+GET {{baseUrl}}/api/products/category/Moda
+
+### 3.3 Buscar produtos de Livros
+GET {{baseUrl}}/api/products/category/Livros
+
+### 3.4 Buscar produtos de Móveis
+GET {{baseUrl}}/api/products/category/Móveis
+
+### ===========================================
+### 4. BUSCAR POR NOME
+### ===========================================
+
+### 4.1 Buscar por "notebook"
+GET {{baseUrl}}/api/products/search?name=notebook
+
+### 4.2 Buscar por "nike"
+GET {{baseUrl}}/api/products/search?name=nike
+
+### 4.3 Buscar por "clean"
+GET {{baseUrl}}/api/products/search?name=clean
+
+### ===========================================
+### 5. BUSCAR PRODUTOS DISPONÍVEIS
+### ===========================================
+
+### 5.1 Listar produtos com estoque
+GET {{baseUrl}}/api/products/available
+
+### ===========================================
+### 6. BUSCAR POR FAIXA DE PREÇO
+### ===========================================
+
+### 6.1 Produtos entre R$ 100 e R$ 500
+GET {{baseUrl}}/api/products/price-range?min=100&max=500
+
+### 6.2 Produtos entre R$ 500 e R$ 1000
+GET {{baseUrl}}/api/products/price-range?min=500&max=1000
+
+### 6.3 Produtos acima de R$ 3000
+GET {{baseUrl}}/api/products/price-range?min=3000&max=99999
+
+### ===========================================
+### 7. 🌟 BUSCAR POR SPECS DINÂMICAS 🌟
+### Este é o conceito principal do MongoDB!
+### ===========================================
+
+### 7.1 Buscar notebooks com 16GB de RAM
+GET {{baseUrl}}/api/products/spec?key=ram&value=16GB
+
+### 7.2 Buscar notebooks com 32GB de RAM
+GET {{baseUrl}}/api/products/spec?key=ram&value=32GB
+
+### 7.3 Buscar produtos com processador Intel i7
+GET {{baseUrl}}/api/products/spec?key=processor&value=Intel i7 11th Gen
+
+### 7.4 Buscar tênis pretos
+GET {{baseUrl}}/api/products/spec?key=color&value=Preto
+
+### 7.5 Buscar tênis brancos
+GET {{baseUrl}}/api/products/spec?key=color&value=Branco
+
+### 7.6 Buscar tênis tamanho 42
+GET {{baseUrl}}/api/products/spec?key=size&value=42
+
+### 7.7 Buscar livros de Robert C. Martin
+GET {{baseUrl}}/api/products/spec?key=author&value=Robert C. Martin
+
+### 7.8 Buscar produtos com RGB
+GET {{baseUrl}}/api/products/spec?key=rgb&value=true
+
+### 7.9 Buscar produtos com 5G
+GET {{baseUrl}}/api/products/spec?key=5g&value=true
+
+### 7.10 Buscar produtos com Dri-FIT
+GET {{baseUrl}}/api/products/spec?key=technology&value=Dri-FIT
+
+### ===========================================
+### 8. BUSCAR POR CATEGORIA E SPEC
+### ===========================================
+
+### 8.1 Tênis pretos da categoria Moda
+GET {{baseUrl}}/api/products/category-spec?category=Moda&key=color&value=Preto
+
+### 8.2 Eletrônicos com 16GB RAM
+GET {{baseUrl}}/api/products/category-spec?category=Eletrônicos&key=ram&value=16GB
+
+### 8.3 Livros em Inglês
+GET {{baseUrl}}/api/products/category-spec?category=Livros&key=language&value=Inglês
+
+### ===========================================
+### 9. BUSCAR POR CATEGORIA E PREÇO
+### ===========================================
+
+### 9.1 Eletrônicos entre R$ 1000 e R$ 5000
+GET {{baseUrl}}/api/products/category-price?category=Eletrônicos&min=1000&max=5000
+
+### 9.2 Moda entre R$ 100 e R$ 800
+GET {{baseUrl}}/api/products/category-price?category=Moda&min=100&max=800
+
+### ===========================================
+### 10. BUSCAR PRODUTO POR ID
+### ===========================================
+
+### 10.1 Buscar por ID (substitua pelo ID retornado)
+# @name createProduct
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Produto Teste",
+  "category": "Teste",
+  "price": 99.90,
+  "stock": 10,
+  "specs": {
+    "teste": "valor"
+  }
+}
+
+### Capturar ID do produto criado
+@productId = {{createProduct.response.body.$.id}}
+
+### 10.2 Buscar produto pelo ID capturado
+GET {{baseUrl}}/api/products/{{productId}}
+
+### ===========================================
+### 11. ATUALIZAR PRODUTO
+### ===========================================
+
+### 11.1 Atualizar produto completo
+PUT {{baseUrl}}/api/products/{{productId}}
+Content-Type: {{contentType}}
+
+{
+  "id": "{{productId}}",
+  "name": "Produto Atualizado",
+  "category": "Teste",
+  "price": 149.90,
+  "stock": 20,
+  "description": "Descrição atualizada",
+  "specs": {
+    "teste": "valor atualizado",
+    "novoAtributo": "novo valor"
+  },
+  "active": true
+}
+
+### ===========================================
+### 12. ATUALIZAR ESTOQUE
+### ===========================================
+
+### 12.1 Atualizar estoque para 50 unidades
+PATCH {{baseUrl}}/api/products/{{productId}}/stock?quantity=50
+
+### 12.2 Atualizar estoque para 0 (esgotado)
+PATCH {{baseUrl}}/api/products/{{productId}}/stock?quantity=0
+
+### ===========================================
+### 13. ESTATÍSTICAS
+### ===========================================
+
+### 13.1 Contar produtos de Eletrônicos
+GET {{baseUrl}}/api/products/category/Eletrônicos/count
+
+### 13.2 Contar produtos de Moda
+GET {{baseUrl}}/api/products/category/Moda/count
+
+### 13.3 Contar produtos de Livros
+GET {{baseUrl}}/api/products/category/Livros/count
+
+### ===========================================
+### 14. DELETAR PRODUTO
+### ===========================================
+
+### 14.1 Desativar produto (soft delete)
+DELETE {{baseUrl}}/api/products/{{productId}}
+
+### 14.2 Deletar produto permanentemente (hard delete)
+DELETE {{baseUrl}}/api/products/{{productId}}/permanent
+
+### ===========================================
+### 15. CENÁRIOS DE TESTE AVANÇADOS
+### ===========================================
+
+### 15.1 Criar produto com specs complexos (aninhados)
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Notebook Dell XPS 15",
+  "category": "Eletrônicos",
+  "price": 9999.00,
+  "stock": 8,
+  "description": "Notebook profissional de alta performance",
+  "specs": {
+    "processor": "Intel i9 13th Gen",
+    "ram": "64GB",
+    "storage": "2TB SSD",
+    "display": {
+      "size": "15.6 polegadas",
+      "resolution": "3840x2400",
+      "touchscreen": true,
+      "refresh": "60Hz"
+    },
+    "graphics": {
+      "card": "NVIDIA RTX 4070",
+      "vram": "8GB"
+    },
+    "connectivity": {
+      "wifi": "WiFi 6E",
+      "bluetooth": "5.2",
+      "ports": ["USB-C", "Thunderbolt 4", "HDMI 2.1"]
+    },
+    "battery": "86Wh",
+    "weight": "1.96kg"
+  }
+}
+
+### 15.2 Criar produto sem specs (minimalista)
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Caneta BIC Azul",
+  "category": "Papelaria",
+  "price": 2.50,
+  "stock": 500
+}
+
+### 15.3 Buscar produtos de categoria inexistente
+GET {{baseUrl}}/api/products/category/Inexistente
+
+### 15.4 Buscar por spec que não existe
+GET {{baseUrl}}/api/products/spec?key=atributoInexistente&value=valorQualquer
+
+### ===========================================
+### 16. PERFORMANCE - Múltiplas requisições
+### ===========================================
+
+### 16.1 Criar 5 produtos em sequência
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Produto Performance 1",
+  "category": "Teste",
+  "price": 10.00,
+  "stock": 1,
+  "specs": {"id": 1}
+}
+
+###
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Produto Performance 2",
+  "category": "Teste",
+  "price": 20.00,
+  "stock": 2,
+  "specs": {"id": 2}
+}
+
+###
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Produto Performance 3",
+  "category": "Teste",
+  "price": 30.00,
+  "stock": 3,
+  "specs": {"id": 3}
+}
+
+###
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Produto Performance 4",
+  "category": "Teste",
+  "price": 40.00,
+  "stock": 4,
+  "specs": {"id": 4}
+}
+
+###
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Produto Performance 5",
+  "category": "Teste",
+  "price": 50.00,
+  "stock": 5,
+  "specs": {"id": 5}
+}
+
+### ===========================================
+### FIM DOS TESTES
+### ===========================================
